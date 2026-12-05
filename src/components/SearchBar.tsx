@@ -1,0 +1,40 @@
+import { useRef, useEffect, KeyboardEvent, useContext } from 'react';
+import { SnippetsContext } from '../store';
+import { searchParser } from '../utils';
+
+export const SearchBar = (): JSX.Element => {
+  const { searchSnippets } = useContext(SnippetsContext);
+  const inputRef = useRef<HTMLInputElement>(document.createElement('input'));
+
+  useEffect(() => {
+    inputRef.current.focus();
+  }, [inputRef]);
+
+  const inputHandler = (e: KeyboardEvent<HTMLInputElement>) => {
+    const query = searchParser(inputRef.current.value);
+
+    if (e.key === 'Enter') {
+      searchSnippets(query);
+    } else if (e.key === 'Escape') {
+      inputRef.current.value = '';
+      searchSnippets(searchParser(inputRef.current.value));
+    }
+  };
+
+  return (
+    <div className='mb-3'>
+      <input
+        type='text'
+        className='form-control'
+        placeholder='card lang:typescript tags:ui,react'
+        aria-label='Search snippets'
+        ref={inputRef}
+        onKeyUp={e => inputHandler(e)}
+      />
+      <div className='form-text text-gray ms-1'>
+        Search by pressing `Enter`. Clear with `Esc`. Use <code>tags:ui,react</code>{' '}
+        and <code>lang:typescript</code> to filter.
+      </div>
+    </div>
+  );
+};
