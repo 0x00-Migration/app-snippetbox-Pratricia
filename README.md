@@ -125,6 +125,10 @@ Request bodies are capped at 2 MB and invalid input gets a JSON error response.
 
 - `bun test` — 4 backend tests, 55 assertions; CRUD, pin, search/tag filtering,
   validation, oversized bodies, and close/reopen persistence.
+- `acdev test --workers 1` — one end-to-end test covering the visible UI flow:
+  create with language/tags/highlighting, keyword search, tag filtering, pinning,
+  reload persistence, edit, delete-cancel, delete-confirm, and cleanup.
+  In a clean Dopame VM, run `acdev test --vm --workers 1` from the same checkout.
 - `acdev check --platform windows` — passes.
 - `acdev build` — passes; Vite build output is packaged into `.acde/`.
 - Manual `acdev dev` run — the four core flows were exercised twice (create with

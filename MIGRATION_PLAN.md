@@ -175,6 +175,10 @@ $env:Path = "C:\Users\17038\AppData\Roaming\npm\node_modules\bun\bin;C:\Users\17
 ## Verification evidence
 
 - `bun test`: 4 pass, 0 fail, 55 assertions.
+- `acdev test --workers 1`: 1 e2e pass on the host (create, highlight, search, tag
+  filter, pin, reload, edit, delete cancel/confirm, cleanup).
+- `acdev test --vm --workers 1`: pending a fresh VM; a manually pushed/open app in the
+  previous guest made the harness unable to provide a clean app fixture.
 - `acdev check --platform windows`: OK.
 - `acdev build`: OK, about 9 seconds; package includes `web/`, `backend/`, and icon.
 - `acdev install`: installed into
