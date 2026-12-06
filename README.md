@@ -8,13 +8,19 @@ The upstream React 17 UI, Bootstrap/Zephyr theme, page layout, copy and interact
 model are kept. The CRA 4 build tool is replaced with Vite 5; the Express/Sequelize
 backend is replaced with a Dopame-native Bun backend and SQLite.
 
+## Install on Dopame OS (acceptance)
+
+Install the app package built from this repository, then open **Snippet Box** from the app list. At runtime no `bun install`, `acdev build`, config edits or manual dependency steps are needed; the frontend build, backend and SQLite runtime are inside the package.
+
+The source-build steps below are only for development and for reproducing the package.
+
 ## Requirements
 
 - Dopame OS with `acdev` 1.2.3 or newer
 - Bun 1.4 or newer (the package manager and app backend runtime)
 - No external services or database server
 
-## Install
+## Build from source (development)
 
 From this repository:
 
@@ -99,6 +105,16 @@ The backend preserves the upstream API shape (`{ "data": ... }`) and paths:
 The API accepts titles, language, code, description, docs, tags and pinned state.
 Request bodies are capped at 2 MB and invalid input gets a JSON error response.
 
+## Services and communication
+
+- Bundled with the app: none beyond the Bun backend and static frontend.
+- Installed on the machine: none.
+- Backend: one Bun `fetch` handler using `bun:sqlite` in the app data directory; the page uses same-origin `/api`.
+
+## AI tools used
+
+Migration, code changes, tests and documentation were assisted by the OpenCode coding agent (DeepSeek V4.1 Flash). No unpublished upstream development documents were shared with external AI tools.
+
 ## Differences from upstream
 
 - **Backend:** Express + Sequelize + native `sqlite3` + Umzug are replaced by one
@@ -120,6 +136,14 @@ Request bodies are capped at 2 MB and invalid input gets a JSON error response.
   syntax help. No CDN, font or script is fetched at runtime.
 - **Build metadata:** the upstream Dockerfile and Node/Express entry point are not
   part of this package; installation is through acdev.
+
+## Core feature verification steps
+
+1. **Create with language, tags and highlighting**: open Editor, fill title, description, language, tags and code, click **Create snippet**; confirm the snippet appears and the code is syntax-highlighted.
+2. **Search and tag filter**: search a keyword and confirm only matching snippets remain; filter by a tag and confirm only snippets with that tag remain.
+3. **Pin on Home**: pin a snippet and confirm it appears under **Pinned snippets** on Home.
+4. **Edit and delete**: open View, edit the title/description/code and save; delete once and cancel, confirm the snippet remains; delete again and confirm it is removed.
+5. **Persistence**: reload the page and fully quit/reopen the app; confirm the snippet, tags and pinned state remain.
 
 ## Verification
 
